@@ -33,7 +33,7 @@ export interface SeasonStop {
 	watchLiveDisabled?: boolean;
 }
 
-export const TOUR_STOP_COUNT = 4;
+export const TOUR_STOP_COUNT = 3;
 
 export function getNextSeasonStop(): SeasonStop | undefined {
 	return SEASON_STOPS.find((s) => s.kind === 'next');
@@ -93,26 +93,9 @@ export const SEASON_STOPS: SeasonStop[] = [
 		photoCredit:
 			'Photo: Port St. Lucie City Hall, Birbie28 / Wikimedia Commons (CC BY-SA 4.0). Civic Center hosts the tournament.',
 	},
-	{
-		id: 'stop-4',
-		label: 'Lap 4 · Last 2026 tour stop',
-		cityLine: 'Eustis, FL',
-		dateHint: 'Dec 4–5',
-		kind: 'upcoming',
-		image: '/images/stops/stop-eustis-outdoor.webp',
-		eventName: 'Eustis Outdoor Open',
-		dateFull: 'December 4–5, 2026 · Eustis, FL',
-		teaser: 'Outdoor racquetball at Sunset Island, the final Grand Prix tour weekend of 2026.',
-		venue: 'Sunset Island (outdoor)',
-		registerUrl: 'https://www.r2sports.com/tourney/home.asp?TID=54247',
-		bentoGridArea: 'wide',
-		watchLiveUrl: GRAND_PRIX_FACEBOOK_URL,
-		photoCredit:
-			'Photo: Lake Eustis Lakewalk, Ebyabe / Wikimedia Commons (CC BY-SA 3.0). Sunset Island hosts the outdoor event.',
-	},
 ];
 
-/** Series championship after the four scored tour stops; details TBD. */
+/** Series championship after the three scored tour stops; details TBD. */
 export const SERIES_CHAMPIONSHIP: SeasonStop = {
 	id: 'series-championship',
 	label: 'Series championship',
