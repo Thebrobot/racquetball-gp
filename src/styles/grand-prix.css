@@ -2934,11 +2934,10 @@ a.stop-item:hover {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: minmax(190px, 26vh) minmax(190px, 26vh) minmax(130px, 18vh);
+  grid-template-rows: minmax(190px, 26vh) minmax(190px, 26vh);
   grid-template-areas:
     'marq marq c1 c1 c2 c2'
-    'marq marq wide wide wide wide'
-    'champ champ champ champ champ champ';
+    'marq marq champ champ champ champ';
   gap: 14px;
   width: 100%;
   margin: 0;

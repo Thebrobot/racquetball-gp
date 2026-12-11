@@ -6,7 +6,6 @@ const GALLERY_SLUGS: Record<string, string> = {
 	'stop-1': 'ocala-open',
 	'stop-2': 'sarasota-open',
 	'stop-3': 'port-st-lucie-open',
-	'stop-4': 'eustis-outdoor-open',
 };
 
 function yearFrom(dateFull: string): number {
