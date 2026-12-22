@@ -7,10 +7,12 @@ export const FLORIDA_OPEN_TID = '54440';
 const r2Website = (page: string, extra = '') =>
 	`https://www.r2sports.com/website/${page}.asp?TID=${FLORIDA_OPEN_TID}${extra}`;
 
+const eventWebsite = r2Website('event-website');
+
 export const FLORIDA_OPEN_R2 = {
-	website: r2Website('event-website'),
+	website: eventWebsite,
 	home: `https://www.r2sports.com/tourney/home.asp?TID=${FLORIDA_OPEN_TID}`,
-	register: r2Website('register'),
+	register: eventWebsite,
 	divisions: r2Website('divisions-fees'),
 	participants: r2Website('participants', '&display=YES'),
 	eventInfo: r2Website('event-info'),
