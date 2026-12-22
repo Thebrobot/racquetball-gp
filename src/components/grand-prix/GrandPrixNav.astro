@@ -16,6 +16,9 @@ function active(href: string): string {
 	if (href === '/live') {
 		return path === '/live' || path.startsWith('/live/') ? 'active' : '';
 	}
+	if (href === '/tournaments') {
+		return path === '/tournaments' || path.startsWith('/events/') ? 'active' : '';
+	}
 	return path === href ? 'active' : '';
 }
 

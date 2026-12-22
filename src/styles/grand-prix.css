@@ -8303,6 +8303,11 @@ video.dlr-page-hero-video {
   background: rgba(132, 204, 22, 0.12);
   border-color: rgba(132, 204, 22, 0.4);
 }
+.hero-status--champ .hero-status-pill {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.1);
+  border-color: rgba(255, 209, 102, 0.35);
+}
 .hero-status-name {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 900;

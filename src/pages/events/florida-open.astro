@@ -1,0 +1,447 @@
+---
+import GrandPrixLayout from '../../layouts/GrandPrixLayout.astro';
+import OfficialBallChip from '../../components/grand-prix/OfficialBallChip.astro';
+import { tournamentDirector, registrationContact } from '../../data/contacts';
+import { FLORIDA_OPEN, FLORIDA_OPEN_R2, FLORIDA_OPEN_R2_LINKS, FLORIDA_OPEN_TID } from '../../data/florida-open';
+
+const siteOrigin = Astro.site?.origin ?? 'https://www.racquetballgp.com';
+const pageUrl = `${siteOrigin}${FLORIDA_OPEN.href}`;
+const enc = encodeURIComponent;
+const mailKeithSponsor = `mailto:${tournamentDirector.email}?subject=${enc('2027 IRT Florida Open: sponsorship / VIP inquiry')}`;
+const mailLeo = `mailto:${registrationContact.email}?subject=${enc('2027 IRT Florida Open: registration question')}`;
+
+const eventJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'SportsEvent',
+	name: FLORIDA_OPEN.name,
+	alternateName: FLORIDA_OPEN.shortName,
+	description: FLORIDA_OPEN.teaser,
+	sport: 'Racquetball',
+	startDate: FLORIDA_OPEN.startDate,
+	endDate: FLORIDA_OPEN.endDate,
+	eventStatus: 'https://schema.org/EventScheduled',
+	eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+	url: pageUrl,
+	image: `${siteOrigin}${FLORIDA_OPEN.flyerImage}`,
+	location: {
+		'@type': 'Place',
+		name: FLORIDA_OPEN.venue,
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: FLORIDA_OPEN.venueAddress,
+			addressLocality: 'Sarasota',
+			addressRegion: 'FL',
+			postalCode: FLORIDA_OPEN.venuePostal,
+			addressCountry: 'US',
+		},
+	},
+	organizer: {
+		'@type': 'SportsOrganization',
+		name: 'Florida Racquetball Grand Prix',
+		url: siteOrigin,
+	},
+	sponsor: {
+		'@type': 'Organization',
+		name: FLORIDA_OPEN.presentedBy,
+	},
+	superEvent: {
+		'@type': 'SportsEvent',
+		name: 'Florida Racquetball Grand Prix',
+		url: siteOrigin,
+	},
+	maximumAttendeeCapacity: FLORIDA_OPEN.playerCap,
+	offers: {
+		'@type': 'Offer',
+		name: 'Player registration',
+		url: FLORIDA_OPEN_R2.register,
+		availability: 'https://schema.org/InStock',
+		category: 'Registration',
+	},
+};
+---
+
+<GrandPrixLayout
+	title={`${FLORIDA_OPEN.name} | Florida Racquetball Grand Prix`}
+	description={`${FLORIDA_OPEN.name}, presented by ${FLORIDA_OPEN.presentedBy}. ${FLORIDA_OPEN.dateRange} at the ${FLORIDA_OPEN.venue}, ${FLORIDA_OPEN.venueAddress}, Sarasota, FL. Registration is open — first ${FLORIDA_OPEN.playerCap} players.`}
+	ogImage={FLORIDA_OPEN.ogImage}
+	ogImageWidth={1200}
+	ogImageHeight={630}
+	imagePreloads={[FLORIDA_OPEN.flyerImage]}
+>
+	<header class="gp-page-head fo-head">
+		<div class="gp-page-head-inner gp-page-head-inner--split fo-head-inner">
+			<div class="fo-copy">
+				<p class="section-label fo-pills">
+					<span class="gp-pill gp-pill--next">Registration open</span>
+					<span class="gp-pill gp-pill--champ">Series championship</span>
+				</p>
+				<p class="fo-kicker">Presented by {FLORIDA_OPEN.presentedBy}</p>
+				<h1 class="gp-title">
+					2027 IRT Florida Open
+					<span>Grand Prix Championship</span>
+				</h1>
+				<p class="gp-sub">
+					<strong>{FLORIDA_OPEN.dateRange}</strong>
+					<span aria-hidden="true"> · </span>
+					Thursday–Sunday at the {FLORIDA_OPEN.venue}, {FLORIDA_OPEN.cityLine}. {FLORIDA_OPEN.sanction} —
+					professional and amateur competition, with IRT talent in the field.
+				</p>
+				<p class="fo-cap">
+					Due to limited court space, only the first <strong>{FLORIDA_OPEN.playerCap} players</strong> will be
+					registered.
+				</p>
+				<OfficialBallChip />
+				<div class="fo-ctas">
+					<a class="btn-main" href={FLORIDA_OPEN_R2.register} target="_blank" rel="noopener noreferrer">
+						Register on R2
+					</a>
+					<a class="btn-ghost" href={FLORIDA_OPEN_R2.divisions} target="_blank" rel="noopener noreferrer">
+						Divisions &amp; fees
+					</a>
+					<a class="btn-ghost" href={FLORIDA_OPEN_R2.participants} target="_blank" rel="noopener noreferrer">
+						Who is in
+					</a>
+				</div>
+			</div>
+			<figure class="fo-flyer gp-card">
+				<img
+					src={FLORIDA_OPEN.flyerImage}
+					alt={`${FLORIDA_OPEN.name} official flyer, presented by ${FLORIDA_OPEN.presentedBy}`}
+					width={FLORIDA_OPEN.flyerWidth}
+					height={FLORIDA_OPEN.flyerHeight}
+					fetchpriority="high"
+					decoding="async"
+				/>
+			</figure>
+		</div>
+	</header>
+
+	<section class="gp-band gp-band--tight fo-stats-band" aria-label="Championship at a glance">
+		<div class="gp-band-inner">
+			<ul class="gp-stat-row">
+				<li><strong><em>Apr 8–11</em></strong><span>2027 · Thu–Sun</span></li>
+				<li><strong>Sarasota</strong><span>{FLORIDA_OPEN.venue}</span></li>
+				<li><strong>{FLORIDA_OPEN.playerCap}</strong><span>Player cap</span></li>
+				<li><strong>IRT</strong><span>Pro + amateur</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="gp-band fo-links-band" aria-labelledby="fo-r2-heading">
+		<div class="gp-band-inner">
+			<p class="section-label">R2 Sports</p>
+			<h2 id="fo-r2-heading" class="gp-title fo-section-title">Enter the <span>draw</span></h2>
+			<p class="gp-sub fo-section-sub">
+				Registration, divisions, and the player list live on R2 Sports (tournament ID {FLORIDA_OPEN_TID}).
+				Register now — the field fills at {FLORIDA_OPEN.playerCap}.
+			</p>
+			<div class="fo-link-grid">
+				{
+					FLORIDA_OPEN_R2_LINKS.map((link, i) => (
+						<a
+							class:list={['fo-link-card', 'gp-card', { 'fo-link-card--primary': i === 0 }]}
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<span class="fo-link-label">{link.label}</span>
+							<span class="fo-link-blurb">{link.blurb}</span>
+							<span class="fo-link-go" aria-hidden="true">
+								↗
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="gp-band gp-band--navy2 fo-venue-band" aria-labelledby="fo-venue-heading">
+		<div class="gp-band-inner fo-venue-grid">
+			<div>
+				<p class="section-label">Location</p>
+				<h2 id="fo-venue-heading" class="gp-title fo-section-title">Sarasota <span>YMCA</span></h2>
+				<p class="gp-sub">
+					{FLORIDA_OPEN.venueAddress}<br />
+					Sarasota, FL {FLORIDA_OPEN.venuePostal}
+				</p>
+				<p class="fo-venue-note">
+					Same Gulf Coast club that hosted the 2026 Sarasota Open. Four days, Thursday through Sunday.
+				</p>
+				<a class="gp-link" href={FLORIDA_OPEN.mapsUrl} target="_blank" rel="noopener noreferrer">
+					Open in maps →
+				</a>
+			</div>
+			<div class="fo-venue-card gp-card">
+				<p class="fo-venue-card-label">Championship weekend</p>
+				<dl class="fo-dl">
+					<div>
+						<dt>Dates</dt>
+						<dd>Thursday–Sunday, {FLORIDA_OPEN.dateRange}</dd>
+					</div>
+					<div>
+						<dt>Tour</dt>
+						<dd>{FLORIDA_OPEN.sanction}</dd>
+					</div>
+					<div>
+						<dt>Presenting sponsor</dt>
+						<dd>{FLORIDA_OPEN.presentedBy}</dd>
+					</div>
+					<div>
+						<dt>Cap</dt>
+						<dd>First {FLORIDA_OPEN.playerCap} players registered on R2</dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<section class="gp-band gp-band--court fo-sponsor-band" aria-labelledby="fo-sponsor-heading">
+		<div class="gp-band-inner fo-sponsor-grid">
+			<div>
+				<p class="section-label">Partners</p>
+				<h2 id="fo-sponsor-heading" class="gp-title fo-section-title">Sponsors &amp; <span>VIP</span></h2>
+				<p class="gp-sub">
+					We are looking for sponsors for this event. Inquire about exclusive VIP packages — courtside access,
+					hospitality, and branding on a championship weekend with IRT talent in the building.
+				</p>
+			</div>
+			<div class="fo-contact-cards">
+				<article class="fo-contact gp-card">
+					<p class="fo-contact-role">{tournamentDirector.role}</p>
+					<h3 class="fo-contact-name">{tournamentDirector.name}</h3>
+					<p class="fo-contact-text">Sponsorships, VIP packages, and series partnerships.</p>
+					<a class="contact-btn" href={mailKeithSponsor}>Email Keith</a>
+				</article>
+				<article class="fo-contact gp-card">
+					<p class="fo-contact-role">{registrationContact.role}</p>
+					<h3 class="fo-contact-name">{registrationContact.name}</h3>
+					<p class="fo-contact-text">R2 sign-up, divisions, and tournament-weekend questions.</p>
+					<a class="contact-btn" href={mailLeo}>Email Leo</a>
+				</article>
+			</div>
+		</div>
+	</section>
+</GrandPrixLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify(eventJsonLd)} />
+
+<style>
+.fo-pills {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+}
+.fo-kicker {
+	margin: 4px 0 10px;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #ffd166;
+}
+.fo-copy .gp-title span {
+	display: block;
+}
+.fo-cap {
+	margin: 16px 0 0;
+	max-width: 34em;
+	font-size: 16px;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.78);
+}
+.fo-cap strong {
+	color: #fff;
+}
+.fo-copy :global(.official-ball-chip) {
+	margin-left: 0;
+	margin-right: 0;
+	margin-top: 18px;
+}
+.fo-ctas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 22px;
+}
+.fo-flyer {
+	margin: 0;
+	overflow: hidden;
+	align-self: start;
+}
+.fo-flyer img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.fo-stats-band {
+	border-bottom: 1px solid var(--card-border);
+}
+.fo-section-title {
+	font-size: clamp(34px, 4.6vw, 52px);
+}
+.fo-section-sub {
+	margin-bottom: 28px;
+}
+.fo-link-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+.fo-link-card {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: auto auto;
+	column-gap: 10px;
+	padding: 20px 20px 18px;
+	text-decoration: none;
+	color: inherit;
+	transition: transform 0.18s, border-color 0.18s;
+}
+.fo-link-card:hover {
+	transform: translateY(-3px);
+	border-color: rgba(255, 255, 255, 0.22);
+}
+.fo-link-card--primary {
+	border-color: rgba(240, 90, 26, 0.5);
+	background: rgba(240, 90, 26, 0.08);
+}
+.fo-link-label {
+	grid-column: 1;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: 800;
+	font-size: 22px;
+	line-height: 1.1;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #fff;
+}
+.fo-link-card--primary .fo-link-label {
+	color: var(--orange2);
+}
+.fo-link-blurb {
+	grid-column: 1;
+	margin-top: 6px;
+	font-size: 14.5px;
+	line-height: 1.45;
+	color: var(--muted);
+}
+.fo-link-go {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	align-self: center;
+	color: var(--orange);
+	font-size: 20px;
+}
+.fo-venue-grid,
+.fo-sponsor-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+	gap: 28px 40px;
+	align-items: start;
+}
+.fo-venue-note {
+	margin: 14px 0 18px;
+	max-width: 36em;
+	color: var(--muted);
+	font-size: 16px;
+	line-height: 1.55;
+}
+.fo-venue-card,
+.fo-contact {
+	padding: 22px 24px 22px;
+}
+.fo-venue-card-label,
+.fo-contact-role {
+	margin: 0 0 10px;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: 700;
+	font-size: 12.5px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--orange);
+}
+.fo-dl {
+	margin: 0;
+	display: grid;
+	gap: 14px;
+}
+.fo-dl dt {
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: 700;
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.fo-dl dd {
+	margin: 2px 0 0;
+	font-size: 16px;
+	line-height: 1.45;
+	color: #fff;
+}
+.fo-contact-cards {
+	display: grid;
+	gap: 14px;
+}
+.fo-contact {
+	color: var(--court-ink);
+}
+.fo-contact-name {
+	margin: 0;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: 900;
+	font-size: 28px;
+	line-height: 1;
+	text-transform: uppercase;
+}
+.fo-contact-text {
+	margin: 8px 0 16px;
+	font-size: 15.5px;
+	line-height: 1.5;
+	color: var(--court-muted);
+}
+.contact-btn {
+	font-family: 'Barlow Condensed', sans-serif;
+	font-weight: 700;
+	font-size: 16px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 12px 22px;
+	border-radius: 8px;
+	background: var(--orange);
+	color: #fff;
+	text-decoration: none;
+	display: inline-block;
+	transition: background 0.15s, transform 0.15s;
+}
+.contact-btn:hover {
+	background: var(--orange2);
+	transform: translateY(-1px);
+}
+@media (max-width: 960px) {
+	.fo-head-inner {
+		grid-template-columns: 1fr;
+	}
+	.fo-flyer {
+		max-width: 420px;
+	}
+	.fo-link-grid,
+	.fo-venue-grid,
+	.fo-sponsor-grid {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 640px) {
+	.fo-ctas .btn-main,
+	.fo-ctas .btn-ghost {
+		flex: 1 1 100%;
+		text-align: center;
+	}
+	.fo-flyer {
+		max-width: none;
+	}
+}
+</style>

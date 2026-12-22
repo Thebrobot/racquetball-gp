@@ -1,11 +1,11 @@
 ---
 /**
  * Live / next-stop status strip. Reads event dates, so it flips to "Live now"
- * during a tournament weekend and counts down beforehand. Used in the home
- * hero and at the top of schedule-style pages.
+ * during a tournament weekend and counts down beforehand. After the 2026 tour
+ * stops, it promotes the series championship when registration is open.
  */
 import { EVENTS, getEventStatus } from '../../data/events';
-import { SEASON_STOPS } from '../../data/season-stops';
+import { getNextSeasonStop } from '../../data/season-stops';
 
 interface Props {
 	/** Compact variant for page headers (smaller type, no backdrop blur). */
@@ -21,7 +21,7 @@ const nextEvent =
 	EVENTS.filter((e) => getEventStatus(e, now) === 'upcoming').sort((a, b) =>
 		a.startDate.localeCompare(b.startDate),
 	)[0] ?? null;
-const nextStop = SEASON_STOPS.find((s) => s.kind === 'next') ?? null;
+const nextStop = getNextSeasonStop() ?? null;
 
 function daysUntil(iso: string): number {
 	const start = new Date(`${iso}T00:00:00`);
@@ -35,22 +35,63 @@ function countdownLabel(days: number): string {
 	return 'Next stop';
 }
 
-const statusEvent = liveEvent ?? nextEvent;
-const kind: 'live' | 'soon' | 'next' | null = liveEvent
-	? 'live'
-	: nextEvent
-		? daysUntil(nextEvent.startDate) <= 14
-			? 'soon'
-			: 'next'
-		: null;
-const pill = liveEvent ? 'Live now' : nextEvent ? countdownLabel(daysUntil(nextEvent.startDate)) : '';
-const venue = statusEvent?.spotlightVenue ?? nextStop?.venue ?? '';
-const registerUrl = !liveEvent && nextStop ? nextStop.registerUrl : null;
-const watchUrl = statusEvent?.spotlightWatchLiveUrl ?? nextStop?.watchLiveUrl ?? null;
-const eventHref = statusEvent ? `/events/${statusEvent.slug}` : '/tournaments';
+type StripKind = 'live' | 'soon' | 'next' | 'champ';
+
+let kind: StripKind | null = null;
+let pill = '';
+let name = '';
+let eventHref = '/tournaments';
+let dateRange = '';
+let cityLine = '';
+let venue = '';
+let registerUrl: string | null = null;
+let watchUrl: string | null = null;
+let showBrackets = false;
+let showParticipants = false;
+
+if (liveEvent) {
+	kind = 'live';
+	pill = 'Live now';
+	name = liveEvent.name;
+	eventHref = `/events/${liveEvent.slug}`;
+	dateRange = liveEvent.dateRange;
+	cityLine = liveEvent.cityLine;
+	venue = liveEvent.spotlightVenue ?? '';
+	watchUrl = liveEvent.spotlightWatchLiveUrl ?? null;
+	showBrackets = true;
+	showParticipants = true;
+} else if (nextEvent) {
+	const days = daysUntil(nextEvent.startDate);
+	kind = days <= 14 ? 'soon' : 'next';
+	pill = countdownLabel(days);
+	name = nextEvent.name;
+	eventHref = `/events/${nextEvent.slug}`;
+	dateRange = nextEvent.dateRange;
+	cityLine = nextEvent.cityLine;
+	venue = nextEvent.spotlightVenue ?? nextStop?.venue ?? '';
+	registerUrl = nextStop?.registerUrl && nextStop.registerUrl !== '#' ? nextStop.registerUrl : null;
+	watchUrl = nextEvent.spotlightWatchLiveUrl ?? nextStop?.watchLiveUrl ?? null;
+	showBrackets = true;
+	showParticipants = true;
+} else if (nextStop) {
+	const days = nextStop.startDate ? daysUntil(nextStop.startDate) : Number.POSITIVE_INFINITY;
+	kind = nextStop.kind === 'champ' ? 'champ' : days <= 14 ? 'soon' : 'next';
+	pill =
+		nextStop.kind === 'champ' && days > 14
+			? 'Registration open'
+			: Number.isFinite(days)
+				? countdownLabel(days)
+				: 'Up next';
+	name = nextStop.eventName;
+	eventHref = nextStop.eventHref ?? '/tournaments';
+	dateRange = nextStop.dateFull.split('·')[0]?.trim() ?? nextStop.dateHint;
+	cityLine = nextStop.cityLine;
+	venue = nextStop.venue;
+	registerUrl = nextStop.registerUrl && nextStop.registerUrl !== '#' ? nextStop.registerUrl : null;
+}
 ---
 
-{statusEvent && kind && (
+{kind && (
 	<aside
 		class:list={['hero-status', `hero-status--${kind}`, { 'hero-status--compact': compact }, className]}
 		aria-label="Tournament status"
@@ -60,11 +101,11 @@ const eventHref = statusEvent ? `/events/${statusEvent.slug}` : '/tournaments';
 				<span class="hero-status-dot" aria-hidden="true"></span>
 				{pill}
 			</span>
-			<a class="hero-status-name" href={eventHref}>{statusEvent.name}</a>
+			<a class="hero-status-name" href={eventHref}>{name}</a>
 			<p class="hero-status-meta">
-				<strong>{statusEvent.dateRange}</strong>
+				<strong>{dateRange}</strong>
 				<span aria-hidden="true"> · </span>
-				{statusEvent.cityLine}
+				{cityLine}
 				{venue && (
 					<>
 						<span aria-hidden="true"> · </span>
@@ -74,16 +115,22 @@ const eventHref = statusEvent ? `/events/${statusEvent.slug}` : '/tournaments';
 			</p>
 		</div>
 		<div class="hero-status-actions">
-			<a class="hero-status-btn hero-status-btn--primary" href={`${eventHref}#brackets`}>Brackets</a>
-			<a class="hero-status-btn" href={`${eventHref}#participants`}>Participants</a>
+			{registerUrl && (
+				<a class="hero-status-btn hero-status-btn--primary" href={registerUrl} target="_blank" rel="noopener noreferrer">
+					Register on R2
+				</a>
+			)}
+			{showBrackets ? (
+				<a class="hero-status-btn" href={`${eventHref}#brackets`}>Brackets</a>
+			) : (
+				<a class="hero-status-btn" href={eventHref}>Event details</a>
+			)}
+			{showParticipants && (
+				<a class="hero-status-btn" href={`${eventHref}#participants`}>Participants</a>
+			)}
 			{watchUrl && (
 				<a class="hero-status-btn hero-status-btn--watch" href={watchUrl} target="_blank" rel="noopener noreferrer">
 					Watch live
-				</a>
-			)}
-			{registerUrl && (
-				<a class="hero-status-btn" href={registerUrl} target="_blank" rel="noopener noreferrer">
-					Register on R2
 				</a>
 			)}
 		</div>

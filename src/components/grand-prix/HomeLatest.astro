@@ -41,8 +41,11 @@ const hasLive = liveItems.length > 0;
 
 // Last completed stop → lap key on leaderboard rows (s1 = lap 1, s2 = lap 2).
 const doneStops = SEASON_STOPS.filter((s) => s.kind === 'done');
-const lastStop = doneStops[doneStops.length - 1] ?? null;
-const lapKey = (doneStops.length >= 2 ? 's2' : 's1') as 's1' | 's2';
+// Leaderboard points currently cover laps 1–2 (s1/s2). Until s3 is published,
+// show champions for the last stop that has a points column.
+const pointsLap = Math.min(doneStops.length, 2);
+const lastStop = doneStops[pointsLap - 1] ?? null;
+const lapKey = (pointsLap >= 2 ? 's2' : 's1') as 's1' | 's2';
 
 type Champion = { category: LbCategory; division: string; divisionLabel: string; name: string };
 const champions: Champion[] = [];

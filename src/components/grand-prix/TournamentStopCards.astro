@@ -40,16 +40,17 @@ function isExternal(href: string): boolean {
 			const isChamp = state === 'champ';
 			const album = albumById(stop.id);
 			const galleryHref = album ? `/gallery?event=${album.slug}` : '/gallery';
-			const eventHub = stop.bracketsHref?.replace('#brackets', '');
+			const eventHub = stop.eventHref ?? stop.bracketsHref?.replace('#brackets', '');
 
 			// One primary action per state
 			let primary: { href: string; label: string } | null = null;
 			if (state === 'done' && stop.bracketsHref) primary = { href: stop.bracketsHref, label: 'Brackets & results' };
 			else if (state === 'live' && stop.bracketsHref) primary = { href: stop.bracketsHref, label: 'Live brackets' };
-			else if ((state === 'next' || state === 'upcoming') && stop.registerUrl && stop.registerUrl !== '#')
+			else if (stop.registerUrl && stop.registerUrl !== '#')
 				primary = { href: stop.registerUrl, label: 'Register on R2' };
 
 			const secondary: { href: string; label: string }[] = [];
+			if (isChamp && eventHub) secondary.push({ href: eventHub, label: 'Event details' });
 			if (state !== 'done' && state !== 'live' && stop.bracketsHref) secondary.push({ href: stop.bracketsHref, label: 'Brackets' });
 			if (stop.participantsHref) secondary.push({ href: stop.participantsHref, label: 'Participants' });
 			if (stop.watchLiveUrl && !stop.watchLiveDisabled && (state === 'live' || state === 'next'))
@@ -57,14 +58,22 @@ function isExternal(href: string): boolean {
 			if (!isChamp) secondary.push({ href: galleryHref, label: 'Gallery' });
 			if ((state === 'done' || state === 'live') && stop.registerUrl && stop.registerUrl !== '#')
 				secondary.push({ href: stop.registerUrl, label: 'R2 page' });
+			if (stop.moreLinks) secondary.push(...stop.moreLinks);
 
 			return (
 				<article
 					class:list={['stop-card', 'gp-card', `stop-card--${state}`, { 'stop-card--champ': isChamp }]}
 					data-stop-id={stop.id}
 				>
-					<a class="stop-card-media" href={primary?.href ?? eventHub ?? '/tournaments'} tabindex="-1" aria-hidden="true">
-						<img src={stop.image} alt="" width="1376" height="768" loading="lazy" decoding="async" />
+					<a class="stop-card-media" href={eventHub ?? primary?.href ?? '/tournaments'} tabindex="-1" aria-hidden="true">
+						<img
+							src={stop.image}
+							alt=""
+							width={isChamp ? 1080 : 1376}
+							height={isChamp ? 1350 : 768}
+							loading="lazy"
+							decoding="async"
+						/>
 						<span class="stop-card-media-scrim" />
 						<span class:list={['gp-pill', pill.cls, 'stop-card-pill']}>{pill.label}</span>
 					</a>
@@ -165,6 +174,9 @@ function isExternal(href: string): boolean {
 	display: block;
 	transition: transform 0.4s ease;
 }
+.stop-card--champ .stop-card-media img {
+	object-position: top center;
+}
 .stop-card:hover .stop-card-media img {
 	transform: scale(1.04);
 }
@@ -180,6 +192,10 @@ function isExternal(href: string): boolean {
 	position: absolute;
 	top: 14px;
 	left: 14px;
+}
+.stop-card--champ .stop-card-pill {
+	left: auto;
+	right: 14px;
 }
 .stop-card-body {
 	display: flex;
