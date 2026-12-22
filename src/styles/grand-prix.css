@@ -8303,6 +8303,11 @@ video.dlr-page-hero-video {
   background: rgba(132, 204, 22, 0.12);
   border-color: rgba(132, 204, 22, 0.4);
 }
+.hero-status--champ .hero-status-pill {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.1);
+  border-color: rgba(255, 209, 102, 0.35);
+}
 .hero-status-name {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 900;
@@ -8647,6 +8652,13 @@ video.dlr-page-hero-video {
   aspect-ratio: 16 / 9;
   background-image: linear-gradient(180deg, rgba(10,22,40,0) 40%, rgba(10,22,40,0.7) 100%), var(--tl-img);
   background-size: cover;
+  background-position: center;
+}
+.home-tl-item--champ .home-tl-thumb {
+  background-color: #0c1a30;
+  background-image: var(--tl-img);
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
 }
 .home-tl-item--done .home-tl-thumb { filter: saturate(0.75); }

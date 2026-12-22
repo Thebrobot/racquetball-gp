@@ -4,7 +4,8 @@ import HowItWorksSection from '../components/grand-prix/HowItWorksSection.astro'
 import PointsSystemSection from '../components/grand-prix/PointsSystemSection.astro';
 import StopStatusStrip from '../components/grand-prix/StopStatusStrip.astro';
 import { EVENTS, getEventStatus } from '../data/events';
-import { SEASON_STOPS, TOUR_STOP_COUNT } from '../data/season-stops';
+import { SEASON_STOPS, TOUR_STOP_COUNT, getNextSeasonStop, SERIES_CHAMPIONSHIP } from '../data/season-stops';
+import { FLORIDA_OPEN_HREF, FLORIDA_OPEN_R2 } from '../data/florida-open';
 
 // ── FAQ content (rendered as <details> and emitted as FAQPage JSON-LD) ───────
 const now = new Date();
@@ -13,7 +14,7 @@ const nextEvent =
 	EVENTS.filter((e) => getEventStatus(e, now) === 'upcoming').sort((a, b) =>
 		a.startDate.localeCompare(b.startDate),
 	)[0] ?? null;
-const nextStop = SEASON_STOPS.find((s) => s.kind === 'next') ?? null;
+const nextStop = getNextSeasonStop() ?? null;
 const stopsDone = SEASON_STOPS.filter((s) => s.kind === 'done').length;
 
 const stopList = SEASON_STOPS.map((s) => `${s.eventName} in ${s.cityLine.replace(', FL', '')} (${s.dateHint})`).join(', ');
@@ -22,7 +23,7 @@ const nextStopAnswer = liveEvent
 	? `The ${liveEvent.name} is happening right now (${liveEvent.dateRange}, ${liveEvent.cityLine}). Brackets and results update on the site throughout the weekend.`
 	: nextEvent
 		? `The next stop is the ${nextEvent.name}, ${nextEvent.dateRange} in ${nextEvent.cityLine}${nextStop?.venue ? ` at the ${nextStop.venue}` : ''}. ${stopsDone} of ${TOUR_STOP_COUNT} tour stops have been played so far.`
-		: `All ${TOUR_STOP_COUNT} tour stops for 2026 have been played. The series championship follows in 2027.`;
+		: `All ${TOUR_STOP_COUNT} tour stops for 2026 have been played. Next is the ${SERIES_CHAMPIONSHIP.eventName}, ${SERIES_CHAMPIONSHIP.dateFull} at the ${SERIES_CHAMPIONSHIP.venue}. Registration is open on R2 Sports.`;
 
 const faqs: { q: string; a: string; href?: string; hrefLabel?: string }[] = [
 	{
@@ -39,7 +40,7 @@ const faqs: { q: string; a: string; href?: string; hrefLabel?: string }[] = [
 	},
 	{
 		q: 'Do I have to play every stop?',
-		a: 'No. You can enter any or all of the four stops and your points carry over. Playing more stops gives you more chances to score, and consistent deep runs are what move you up the board, but one strong weekend still puts you on the leaderboard.',
+		a: 'No. You can enter any or all of the three tour stops and your points carry over. Playing more stops gives you more chances to score, and consistent deep runs are what move you up the board, but one strong weekend still puts you on the leaderboard.',
 	},
 	{
 		q: 'How often is the leaderboard updated?',
@@ -50,18 +51,20 @@ const faqs: { q: string; a: string; href?: string; hrefLabel?: string }[] = [
 	{
 		q: 'How do I register for a stop?',
 		a: `Registration for every stop runs through R2 Sports. ${nextStop ? `The ${nextStop.eventName} is open for registration on R2 now.` : 'Each stop opens for registration on R2 ahead of its weekend.'} The Tournaments page lists every stop with its R2 link, dates, and venue.`,
-		href: nextStop?.registerUrl ?? '/tournaments',
-		hrefLabel: nextStop ? `Register for the ${nextStop.eventName} on R2` : 'See the schedule',
+		href: nextStop?.registerUrl ?? FLORIDA_OPEN_R2.register,
+		hrefLabel: nextStop ? `Register for the ${nextStop.eventName} on R2` : 'Register on R2',
 	},
 	{
 		q: 'When is the next stop?',
 		a: nextStopAnswer,
-		href: '/tournaments',
-		hrefLabel: 'Full schedule',
+		href: nextStop?.eventHref ?? '/tournaments',
+		hrefLabel: nextStop ? `${nextStop.eventName} details` : 'Full schedule',
 	},
 	{
 		q: 'What is the series championship?',
-		a: 'A season-capping championship weekend planned for early 2027 after the four scored tour stops. The host city and exact dates are still to be announced and are pending USA Racquetball approval. Points from the 2026 tour stops decide the season standings that lead into it.',
+		a: `The ${SERIES_CHAMPIONSHIP.eventName} is the season-capping championship weekend: ${SERIES_CHAMPIONSHIP.dateFull} at the ${SERIES_CHAMPIONSHIP.venue}. Presented by Team Dovetail, it is an IRT and Florida Grand Prix event for professional and amateur players. Registration is open on R2 Sports; due to limited court space only the first 140 players will be registered. Points from the 2026 tour stops decide the season standings that lead into it.`,
+		href: FLORIDA_OPEN_HREF,
+		hrefLabel: 'Championship page',
 	},
 ];
 
@@ -86,7 +89,7 @@ const faqJsonLd = {
 				<p class="section-label">Season format</p>
 				<h1 class="gp-title">Points &amp; <span>qualification</span></h1>
 				<p class="gp-sub">
-					How the season runs from registration through the four tour stops to the 2027 series championship,
+					How the season runs from registration through the three tour stops to the 2027 series championship,
 					and exactly how points are awarded at every stop.
 				</p>
 			</div>

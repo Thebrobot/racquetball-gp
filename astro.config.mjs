@@ -35,6 +35,7 @@ export default defineConfig({
 			// Event + live pages are on-demand (so they can merge Blob results)
 			// and would otherwise drop out of the sitemap.
 			customPages: [
+				`${site.replace(/\/$/, '')}/events/florida-open/`,
 				...EVENTS.flatMap((event) => {
 					const base = `${site.replace(/\/$/, '')}/events/${event.slug}`;
 					return [

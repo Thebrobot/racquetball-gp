@@ -1,7 +1,7 @@
 ---
 import GrandPrixLayout from '../layouts/GrandPrixLayout.astro';
 import { tournamentDirector, registrationContact } from '../data/contacts';
-import { SEASON_STOPS } from '../data/season-stops';
+import { getNextSeasonStop } from '../data/season-stops';
 
 const enc = encodeURIComponent;
 
@@ -9,7 +9,7 @@ const mailKeith = `mailto:${tournamentDirector.email}?subject=${enc('Florida Rac
 const mailKeithSponsor = `mailto:${tournamentDirector.email}?subject=${enc('Florida Grand Prix: sponsorship inquiry')}`;
 const mailLeo = `mailto:${registrationContact.email}?subject=${enc('Florida Grand Prix: registration / tournament question')}`;
 
-const nextStop = SEASON_STOPS.find((s) => s.kind === 'next') ?? SEASON_STOPS.find((s) => s.kind === 'upcoming');
+const nextStop = getNextSeasonStop();
 const firstName = (name: string) => name.split(' ')[0];
 ---
 
@@ -64,7 +64,7 @@ const firstName = (name: string) => name.split(' ')[0];
 					<h3 class="contact-name">Sign up on R2 Sports</h3>
 					<p class="contact-text">
 						{nextStop
-							? `${nextStop.eventName} is the next stop, ${nextStop.dateHint}, 2026 in ${nextStop.cityLine}. Registration runs through R2 Sports.`
+							? `${nextStop.eventName} is next — ${nextStop.dateFull}. Registration runs through R2 Sports.`
 							: 'Every stop registers through R2 Sports. Dates and venues are on the schedule.'}
 					</p>
 					<div class="contact-actions">

@@ -1,4 +1,5 @@
 import { GRAND_PRIX_FACEBOOK_URL } from './social';
+import { FLORIDA_OPEN, FLORIDA_OPEN_HREF, FLORIDA_OPEN_R2 } from './florida-open';
 
 /** Grand Prix season stops: homepage bento + tournaments page (single source). */
 
@@ -6,6 +7,11 @@ export type StopKind = 'done' | 'next' | 'upcoming' | 'champ';
 
 /** Named area in `.season-bento--creative` (see `grand-prix.css` grid-template-areas). */
 export type SeasonBentoGridArea = 'marq' | 'c1' | 'c2' | 'wide' | 'champ';
+
+export interface SeasonStopLink {
+	href: string;
+	label: string;
+}
 
 export interface SeasonStop {
 	id: string;
@@ -23,21 +29,23 @@ export interface SeasonStop {
 	bentoGridArea: SeasonBentoGridArea;
 	/** Wikimedia / stock photo attribution (CC BY-SA), shown on cards */
 	photoCredit?: string;
+	/** On-site event page (promo hub or brackets). */
+	eventHref?: string;
 	/** On-site brackets hub (e.g. `/events/ocala-open#brackets`); omit when not published yet */
 	bracketsHref?: string;
 	/** On-site participants list (e.g. `/events/ocala-open/participants`); omit when not published yet */
 	participantsHref?: string;
+	/** Extra secondary links (R2 divisions, participants, hotel, …) */
+	moreLinks?: SeasonStopLink[];
 	/** Facebook “Watch live” on tournament cards when set */
 	watchLiveUrl?: string;
 	/** Show a disabled Watch live button (e.g. before the event weekend). */
 	watchLiveDisabled?: boolean;
+	/** ISO start date (YYYY-MM-DD) for countdowns */
+	startDate?: string;
 }
 
 export const TOUR_STOP_COUNT = 3;
-
-export function getNextSeasonStop(): SeasonStop | undefined {
-	return SEASON_STOPS.find((s) => s.kind === 'next');
-}
 
 export const SEASON_STOPS: SeasonStop[] = [
 	{
@@ -55,6 +63,7 @@ export const SEASON_STOPS: SeasonStop[] = [
 		bentoGridArea: 'marq',
 		bracketsHref: '/events/ocala-open#brackets',
 		participantsHref: '/events/ocala-open#participants',
+		eventHref: '/events/ocala-open',
 		watchLiveUrl: GRAND_PRIX_FACEBOOK_URL,
 	},
 	{
@@ -73,13 +82,14 @@ export const SEASON_STOPS: SeasonStop[] = [
 		watchLiveUrl: GRAND_PRIX_FACEBOOK_URL,
 		bracketsHref: '/events/sarasota-open#brackets',
 		participantsHref: '/events/sarasota-open#participants',
+		eventHref: '/events/sarasota-open',
 	},
 	{
 		id: 'stop-3',
 		label: 'Lap 3',
 		cityLine: 'Port St. Lucie, FL',
 		dateHint: 'Oct 23–25',
-		kind: 'next',
+		kind: 'done',
 		image: '/images/stops/stop-port-st-lucie.webp',
 		eventName: 'Port St. Lucie Open',
 		dateFull: 'October 23–25, 2026 · Port St. Lucie, FL',
@@ -90,28 +100,44 @@ export const SEASON_STOPS: SeasonStop[] = [
 		watchLiveUrl: GRAND_PRIX_FACEBOOK_URL,
 		bracketsHref: '/events/port-st-lucie-open#brackets',
 		participantsHref: '/events/port-st-lucie-open#participants',
+		eventHref: '/events/port-st-lucie-open',
 		photoCredit:
 			'Photo: Port St. Lucie City Hall, Birbie28 / Wikimedia Commons (CC BY-SA 4.0). Civic Center hosts the tournament.',
 	},
 ];
 
-/** Series championship after the three scored tour stops; details TBD. */
+/** Series championship after the three scored tour stops. */
 export const SERIES_CHAMPIONSHIP: SeasonStop = {
 	id: 'series-championship',
 	label: 'Series championship',
-	cityLine: 'Location TBD',
-	dateHint: '2027',
+	cityLine: FLORIDA_OPEN.cityLine,
+	dateHint: FLORIDA_OPEN.dateHint,
 	kind: 'champ',
-	image: '/images/stops/series-championship.webp',
-	eventName: 'Grand Prix Series Championship',
-	dateFull: '2027 · Location TBD',
-	teaser:
-		'Season-capping championship weekend. Host city and dates to be announced; pending USA Racquetball approval.',
-	venue: 'TBD',
-	registerUrl: '#',
+	image: FLORIDA_OPEN.heroImage,
+	eventName: FLORIDA_OPEN.shortName,
+	dateFull: FLORIDA_OPEN.dateFull,
+	teaser: FLORIDA_OPEN.teaser,
+	venue: FLORIDA_OPEN.venue,
+	registerUrl: FLORIDA_OPEN_R2.register,
 	bentoGridArea: 'champ',
-	photoCredit: 'Photo: Ocala downtown, drinkteatravel.com',
+	eventHref: FLORIDA_OPEN_HREF,
+	startDate: FLORIDA_OPEN.startDate,
+	moreLinks: [
+		{ href: FLORIDA_OPEN_R2.divisions, label: 'Divisions & fees' },
+		{ href: FLORIDA_OPEN_R2.participants, label: 'Who is in' },
+	],
 };
 
 /** Homepage bento, tournaments grid, and hero strip: tour stops plus series championship. */
 export const GRAND_PRIX_FULL_SCHEDULE: SeasonStop[] = [...SEASON_STOPS, SERIES_CHAMPIONSHIP];
+
+/** Next scored stop, or the series championship once every 2026 tour stop is played. */
+export function getNextSeasonStop(): SeasonStop | undefined {
+	return (
+		SEASON_STOPS.find((s) => s.kind === 'next') ??
+		SEASON_STOPS.find((s) => s.kind === 'upcoming') ??
+		(SERIES_CHAMPIONSHIP.registerUrl && SERIES_CHAMPIONSHIP.registerUrl !== '#'
+			? SERIES_CHAMPIONSHIP
+			: undefined)
+	);
+}

@@ -21,13 +21,13 @@ function lapLabel(stop: SeasonStop, i: number): string {
 			</h2>
 			<p class="home-timeline-sub">
 				Every finish feeds the same statewide leaderboard, from the May opener in Ocala to Port St. Lucie in
-				October, with a series championship to follow in 2027.
+				October, then the IRT Florida Open Grand Prix Championship in Sarasota, April 8–11, 2027.
 			</p>
 		</header>
 
 		<ol class="home-timeline-track">
 			{GRAND_PRIX_FULL_SCHEDULE.map((stop, i) => {
-				const href = stop.bracketsHref ?? (stop.kind === 'champ' ? '/tournaments' : stop.registerUrl);
+				const href = stop.eventHref ?? stop.bracketsHref ?? (stop.kind === 'champ' ? '/tournaments' : stop.registerUrl);
 				const external = /^https?:/.test(href);
 				return (
 					<li class:list={['home-tl-item', `home-tl-item--${stop.kind}`]}>
@@ -41,7 +41,7 @@ function lapLabel(stop: SeasonStop, i: number): string {
 							<span class="home-tl-body">
 								<span class="home-tl-lap">{lapLabel(stop, i)} · {stateLabel(stop)}</span>
 								<span class="home-tl-city">{stop.cityLine.split(',')[0]}</span>
-								<span class="home-tl-date">{stop.dateHint}{stop.kind === 'champ' ? '' : ', 2026'}</span>
+								<span class="home-tl-date">{stop.dateHint}{stop.kind === 'champ' ? ', 2027' : ', 2026'}</span>
 								<span class="home-tl-venue">{stop.venue}</span>
 							</span>
 						</a>

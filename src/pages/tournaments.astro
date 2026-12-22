@@ -2,14 +2,14 @@
 import GrandPrixLayout from '../layouts/GrandPrixLayout.astro';
 import TournamentStopCards from '../components/grand-prix/TournamentStopCards.astro';
 import StopStatusStrip from '../components/grand-prix/StopStatusStrip.astro';
-import { SEASON_STOPS, TOUR_STOP_COUNT } from '../data/season-stops';
+import { SEASON_STOPS, TOUR_STOP_COUNT, getNextSeasonStop } from '../data/season-stops';
 import { LB_DIVISIONS_BY_CATEGORY } from '../data/leaderboard';
 import { getAllPlayers } from '../data/players';
 
 const stopsDone = SEASON_STOPS.filter((s) => s.kind === 'done').length;
 const divisionCount = Object.values(LB_DIVISIONS_BY_CATEGORY).reduce((n, list) => n + list.length, 0);
 const playerCount = getAllPlayers().length;
-const nextStop = SEASON_STOPS.find((s) => s.kind === 'next') ?? SEASON_STOPS.find((s) => s.kind === 'upcoming');
+const nextStop = getNextSeasonStop();
 const nextCity = nextStop?.cityLine.split(',')[0] ?? 'TBD';
 ---
 
