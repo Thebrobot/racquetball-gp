@@ -69,8 +69,8 @@ function isExternal(href: string): boolean {
 						<img
 							src={stop.image}
 							alt=""
-							width={isChamp ? 1080 : 1376}
-							height={isChamp ? 1350 : 768}
+							width={isChamp ? 1152 : 1376}
+							height={isChamp ? 864 : 768}
 							loading="lazy"
 							decoding="async"
 						/>
@@ -166,6 +166,7 @@ function isExternal(href: string): boolean {
 	flex: 0 0 42%;
 	aspect-ratio: auto;
 	min-height: 240px;
+	background: #0c1a30;
 }
 .stop-card-media img {
 	width: 100%;
@@ -175,10 +176,14 @@ function isExternal(href: string): boolean {
 	transition: transform 0.4s ease;
 }
 .stop-card--champ .stop-card-media img {
-	object-position: top center;
+	object-fit: contain;
+	object-position: center;
 }
 .stop-card:hover .stop-card-media img {
 	transform: scale(1.04);
+}
+.stop-card--champ:hover .stop-card-media img {
+	transform: none;
 }
 .stop-card--done .stop-card-media img {
 	filter: saturate(0.8);
@@ -187,6 +192,9 @@ function isExternal(href: string): boolean {
 	position: absolute;
 	inset: 0;
 	background: linear-gradient(180deg, rgba(10, 22, 40, 0.05) 40%, rgba(10, 22, 40, 0.75) 100%);
+}
+.stop-card--champ .stop-card-media-scrim {
+	background: linear-gradient(180deg, transparent 55%, rgba(10, 22, 40, 0.28) 100%);
 }
 .stop-card-pill {
 	position: absolute;
@@ -330,7 +338,7 @@ function isExternal(href: string): boolean {
 	}
 	.stop-card--champ .stop-card-media {
 		flex: none;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: 4 / 3;
 		min-height: 0;
 	}
 }

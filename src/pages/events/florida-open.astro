@@ -22,7 +22,7 @@ const eventJsonLd = {
 	eventStatus: 'https://schema.org/EventScheduled',
 	eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 	url: pageUrl,
-	image: `${siteOrigin}${FLORIDA_OPEN.flyerImage}`,
+	image: `${siteOrigin}${FLORIDA_OPEN.heroImage}`,
 	location: {
 		'@type': 'Place',
 		name: FLORIDA_OPEN.venue,
@@ -66,7 +66,7 @@ const eventJsonLd = {
 	ogImage={FLORIDA_OPEN.ogImage}
 	ogImageWidth={1200}
 	ogImageHeight={630}
-	imagePreloads={[FLORIDA_OPEN.flyerImage]}
+	imagePreloads={[FLORIDA_OPEN.heroImage]}
 >
 	<header class="gp-page-head fo-head">
 		<div class="gp-page-head-inner gp-page-head-inner--split fo-head-inner">
@@ -103,12 +103,12 @@ const eventJsonLd = {
 					</a>
 				</div>
 			</div>
-			<figure class="fo-flyer gp-card">
+			<figure class="fo-hero">
 				<img
-					src={FLORIDA_OPEN.flyerImage}
-					alt={`${FLORIDA_OPEN.name} official flyer, presented by ${FLORIDA_OPEN.presentedBy}`}
-					width={FLORIDA_OPEN.flyerWidth}
-					height={FLORIDA_OPEN.flyerHeight}
+					src={FLORIDA_OPEN.heroImage}
+					alt={`IRT players for the ${FLORIDA_OPEN.name}, presented by ${FLORIDA_OPEN.presentedBy}`}
+					width={FLORIDA_OPEN.heroWidth}
+					height={FLORIDA_OPEN.heroHeight}
 					fetchpriority="high"
 					decoding="async"
 				/>
@@ -266,15 +266,36 @@ const eventJsonLd = {
 	gap: 10px;
 	margin-top: 22px;
 }
-.fo-flyer {
-	margin: 0;
+.fo-head {
 	overflow: hidden;
-	align-self: start;
 }
-.fo-flyer img {
+.fo-head-inner {
+	grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+	align-items: center;
+}
+.fo-hero {
+	margin: 0;
+	position: relative;
+	background: transparent;
+	justify-self: stretch;
+	/* Bleed toward the viewport edge so the graphic isn't a boxed card. */
+	margin-right: -12px;
+}
+.fo-hero img {
 	display: block;
 	width: 100%;
 	height: auto;
+	/* Soft oval dissolve — keep logos/players fully opaque, fade only the outer navy. */
+	-webkit-mask-image: radial-gradient(ellipse 98% 94% at 55% 50%, #000 58%, transparent 84%);
+	mask-image: radial-gradient(ellipse 98% 94% at 55% 50%, #000 58%, transparent 84%);
+}
+.fo-hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(90deg, #0c1a30 0%, rgba(12, 26, 48, 0.5) 10%, transparent 24%);
+	box-shadow: inset 0 0 48px 20px #0c1a30;
 }
 .fo-stats-band {
 	border-bottom: 1px solid var(--card-border);
@@ -425,8 +446,14 @@ const eventJsonLd = {
 	.fo-head-inner {
 		grid-template-columns: 1fr;
 	}
-	.fo-flyer {
-		max-width: 420px;
+	.fo-hero {
+		max-width: 560px;
+		margin-right: 0;
+		justify-self: center;
+	}
+	.fo-hero img {
+		-webkit-mask-image: radial-gradient(ellipse 100% 96% at 50% 50%, #000 62%, transparent 86%);
+		mask-image: radial-gradient(ellipse 100% 96% at 50% 50%, #000 62%, transparent 86%);
 	}
 	.fo-link-grid,
 	.fo-venue-grid,
@@ -440,7 +467,7 @@ const eventJsonLd = {
 		flex: 1 1 100%;
 		text-align: center;
 	}
-	.fo-flyer {
+	.fo-hero {
 		max-width: none;
 	}
 }

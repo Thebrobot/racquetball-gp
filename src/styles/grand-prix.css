@@ -8654,6 +8654,13 @@ video.dlr-page-hero-video {
   background-size: cover;
   background-position: center;
 }
+.home-tl-item--champ .home-tl-thumb {
+  background-color: #0c1a30;
+  background-image: var(--tl-img);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
 .home-tl-item--done .home-tl-thumb { filter: saturate(0.75); }
 .home-tl-body { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; }
 .home-tl-lap {

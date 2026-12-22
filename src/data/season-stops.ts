@@ -113,7 +113,7 @@ export const SERIES_CHAMPIONSHIP: SeasonStop = {
 	cityLine: FLORIDA_OPEN.cityLine,
 	dateHint: FLORIDA_OPEN.dateHint,
 	kind: 'champ',
-	image: FLORIDA_OPEN.flyerImage,
+	image: FLORIDA_OPEN.heroImage,
 	eventName: FLORIDA_OPEN.shortName,
 	dateFull: FLORIDA_OPEN.dateFull,
 	teaser: FLORIDA_OPEN.teaser,
