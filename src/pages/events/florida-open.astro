@@ -71,10 +71,6 @@ const eventJsonLd = {
 	<header class="gp-page-head fo-head">
 		<div class="gp-page-head-inner gp-page-head-inner--split fo-head-inner">
 			<div class="fo-copy">
-				<p class="section-label fo-pills">
-					<span class="gp-pill gp-pill--next">Registration open</span>
-					<span class="gp-pill gp-pill--champ">Series championship</span>
-				</p>
 				<p class="fo-kicker">Presented by {FLORIDA_OPEN.presentedBy}</p>
 				<h1 class="gp-title">
 					2027 IRT Florida Open
@@ -227,14 +223,8 @@ const eventJsonLd = {
 <script type="application/ld+json" set:html={JSON.stringify(eventJsonLd)} />
 
 <style>
-.fo-pills {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 10px 12px;
-}
 .fo-kicker {
-	margin: 4px 0 10px;
+	margin: 0 0 12px;
 	font-family: 'Barlow Condensed', sans-serif;
 	font-weight: 700;
 	font-size: 15px;
